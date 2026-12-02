@@ -31,10 +31,10 @@ gsearch
 googletrans-py
 hachoir
 heroku3
+html-telegraph-poster
 httpx[http2]
 humanize
-html-telegraph-poster
-cinemagoer
+IMDbPY
 ipaddress
 img2html
 jikanpy
@@ -47,15 +47,14 @@ lyricsgenius
 markdown
 motor
 moviepy
-mutagen
 nekos.py
 opentele
 ocrspace
-openai
 Pillow
 prettytable
 psutil
 psycopg2-binary
+psycopg2
 pyfiglet
 PyGithub
 pygments
@@ -68,7 +67,6 @@ python-dotenv
 pytz
 pydub
 programmingquotes
-py-tgcalls
 qrcode
 regex
 requests
@@ -81,8 +79,9 @@ sqlalchemy-json
 sqlalchemy==1.3.23
 speechrecognition
 ShazamAPI
-tgcrypto
 telegraph
+tgcrypto
+Tgcrypto
 tswift
 ujson
 urlextract
@@ -95,6 +94,6 @@ wikipedia
 youtube-search-python
 youtube_dl
 youtube-search
+gallery-dl
 yt-dlp
 deno
-gallery-dl
