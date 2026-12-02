@@ -1,6 +1,12 @@
 import sys
 import os
 import asyncio
+
+# منع تضارب اسم مجلد/ملف setup المحلي مع مكتبة git الخارجية
+_current_dir = os.path.dirname(os.path.abspath(__file__))
+if _current_dir in sys.path:
+    sys.path.remove(_current_dir)
+
 from git import Repo
 from git.exc import InvalidGitRepositoryError, GitCommandError
 
@@ -9,6 +15,7 @@ REQUIREMENTS_FILE = "requirements.txt"
 # إذا كان لديك ملف متطلبات خاص باللانجر في مسار آخر، يمكنك تعريفه هنا لتحديثه أيضاً:
 # LAUNCHER_REQ_FILE = "launcher/requirements.txt"
 
+
 async def run_cmd(command: str) -> tuple[int, str, str]:
     """
     تنفيذ الأوامر الطرفية بشكل غير متزامن لتفادي تجميد البوت.
@@ -16,10 +23,11 @@ async def run_cmd(command: str) -> tuple[int, str, str]:
     process = await asyncio.create_subprocess_shell(
         command,
         stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE
+        stderr=asyncio.subprocess.PIPE,
     )
     stdout, stderr = await process.communicate()
     return process.returncode, stdout.decode().strip(), stderr.decode().strip()
+
 
 async def upgrade_pip_requirements() -> tuple[bool, str]:
     """
@@ -36,7 +44,7 @@ async def upgrade_pip_requirements() -> tuple[bool, str]:
         if code != 0:
             return False, f"خطأ في مكاتب السورس:\n{stderr}"
         logs.append("تم فحص وتحديث مكاتب السورس بنجاح.")
-    
+
     # (اختياري) إذا كان لديك ملف متطلبات خاص باللانجر والإضافات الخارجية:
     # launcher_req = "launcher/requirements.txt"
     # if os.path.exists(launcher_req):
@@ -47,6 +55,7 @@ async def upgrade_pip_requirements() -> tuple[bool, str]:
     #     logs.append("تم فحص وتحديث مكاتب اللانجر بنجاح.")
 
     return True, "\n".join(logs) if logs else "لا توجد ملفات متطلبات لتحديثها."
+
 
 async def pull_git_updates() -> tuple[bool, str]:
     """
@@ -62,10 +71,10 @@ async def pull_git_updates() -> tuple[bool, str]:
             origin = repo.remote("origin")
         else:
             origin = repo.create_remote("origin", UPSTREAM_REPO)
-            
+
         origin.fetch()
         active_branch = repo.active_branch.name if not repo.head.is_detached else "main"
-        
+
         repo.git.reset("--hard", f"origin/{active_branch}")
         repo.git.pull("origin", active_branch)
         return True, f"تم سحب وتحديث السورس والإضافات بنجاح من الفرع {active_branch}."
@@ -73,6 +82,7 @@ async def pull_git_updates() -> tuple[bool, str]:
         return False, f"خطأ في تنفيذ أمر Git:\n{str(e)}"
     except Exception as e:
         return False, f"خطأ غير متوقع أثناء سحب التحديثات:\n{str(e)}"
+
 
 async def update_bot_full(event=None):
     """
