@@ -16,6 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zip \
     ffmpeg \
     libpq-dev \
+    libxml2-dev \
+    libxslt1-dev \
     gcc \
     g++ \
     libmagickwand-dev \
