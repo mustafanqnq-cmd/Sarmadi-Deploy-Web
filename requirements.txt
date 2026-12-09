@@ -100,3 +100,4 @@ yt-dlp-ejs==0.8.0
 deno==2.9.8
 openai==0.28.1
 lxml_html_clean
+gallery-dl
